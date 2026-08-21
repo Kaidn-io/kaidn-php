@@ -1,0 +1,35 @@
+{
+  "name": "kaidn/kaidn-php",
+  "description": "Official PHP client for Kaidn, the fraud and abuse scoring API.",
+  "type": "library",
+  "license": "MIT",
+  "homepage": "https://kaidn.io",
+  "keywords": [
+    "fraud", "fraud-detection", "fraud-prevention", "abuse", "bot-detection",
+    "device-fingerprinting", "ip-reputation", "proxy-detection", "vpn-detection",
+    "disposable-email", "multi-accounting", "account-takeover", "chargeback"
+  ],
+  "authors": [{ "name": "Kaidn", "email": "support@kaidn.io" }],
+  "support": {
+    "docs": "https://kaidn.io/docs",
+    "issues": "https://github.com/Kaidn-io/kaidn-php/issues"
+  },
+  "require": {
+    "php": ">=7.4",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^9.6"
+  },
+  "autoload": {
+    "psr-4": { "Kaidn\\": "src/" }
+  },
+  "autoload-dev": {
+    "psr-4": { "Kaidn\\Tests\\": "tests/" }
+  },
+  "config": { "sort-packages": true },
+  "scripts": {
+    "test": "phpunit"
+  }
+}

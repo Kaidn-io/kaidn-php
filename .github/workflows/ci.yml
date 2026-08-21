@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push: { branches: [main] }
+  pull_request: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      # The full supported range, both ends. 7.4 is the floor this library
+      # promises and the one most likely to break silently, because nothing else
+      # in a modern PHP toolchain still targets it. It is on the list because a
+      # live site using Kaidn today runs 7.4.33: a client that will not install
+      # is worse than one written without enums and constructor promotion.
+      matrix:
+        php: ["7.4", "8.0", "8.1", "8.2", "8.3", "8.4"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "${{ matrix.php }}"
+          extensions: curl, json
+          coverage: none
+      - run: composer validate --strict
+      - run: composer install --prefer-dist --no-progress
+      - run: vendor/bin/phpunit
+
+  deps:
+    # No Composer dependencies is the promise on the tin, and it would break
+    # quietly, so the build asserts it rather than trusting review.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: "8.3" }
+      - name: Assert zero runtime dependencies
+        run: |
+          php -r '
+            $req = json_decode(file_get_contents("composer.json"), true)["require"];
+            unset($req["php"]);
+            foreach ($req as $k => $v) {
+              if (strpos($k, "ext-") !== 0) {
+                fwrite(STDERR, "kaidn/kaidn-php must require no packages, found: $k\n");
+                exit(1);
+              }
+            }
+            echo "zero package dependencies, only PHP extensions: " . implode(", ", array_keys($req)) . "\n";
+          '
+
+  example:
+    # An example that no longer runs is the first thing a new user tries, so it
+    # fails the build exactly like a test does.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: "8.3", extensions: "curl, json" }
+      - run: composer install --prefer-dist --no-progress
+      - run: php examples/score_signup.php --dry-run
+      - run: php examples/returning_device.php --dry-run
