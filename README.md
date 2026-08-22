@@ -1,3 +1,20 @@
+<!-- kaidn-header -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kaidn-io/kaidn-php/main/.github/kaidn-banner-dark.png">
+    <img src="https://raw.githubusercontent.com/Kaidn-io/kaidn-php/main/.github/kaidn-banner-light.png" alt="Kaidn" width="520">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://packagist.org/packages/kaidn/kaidn-php"><img src="https://img.shields.io/packagist/v/kaidn/kaidn-php?logo=packagist&logoColor=white" alt="Packagist version"></a>
+  <a href="https://packagist.org/packages/kaidn/kaidn-php"><img src="https://img.shields.io/packagist/dependency-v/kaidn/kaidn-php/php?logo=php&logoColor=white" alt="PHP version"></a>
+  <a href="https://github.com/Kaidn-io/kaidn-php/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Kaidn-io/kaidn-php/ci.yml?branch=main&label=tests&logo=github" alt="tests"></a>
+  <a href="https://github.com/Kaidn-io/kaidn-php/blob/main/LICENSE"><img src="https://img.shields.io/packagist/l/kaidn/kaidn-php?color=blue" alt="license MIT"></a>
+  <a href="https://kaidn.io/docs"><img src="https://img.shields.io/badge/docs-kaidn.io-FF4D00" alt="docs"></a>
+</p>
+<!-- /kaidn-header -->
+
 # kaidn/kaidn-php
 
 Official PHP client for [Kaidn](https://kaidn.io), the fraud and abuse scoring API.
